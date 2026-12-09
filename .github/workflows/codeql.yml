@@ -5,12 +5,9 @@ on:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    permissions:
-      security-events: write
-      actions: read
-      contents: read
+    permissions: { security-events: write, actions: read, contents: read }
     steps:
       - uses: actions/checkout@v4
       - uses: github/codeql-action/init@v3
-        with: { languages: javascript }
+        with: { languages: javascript, queries: security-extended }
       - uses: github/codeql-action/analyze@v3
