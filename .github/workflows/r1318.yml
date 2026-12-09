@@ -1,0 +1,13 @@
+name: r1318 fork pr probe
+on:
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "ACTOR=$GITHUB_ACTOR"
+          echo "REPO_SECRET=[${{ secrets.ZZZ_REPO_SECRET }}]"
+          echo "PAGES_ENV_SECRET=[${{ secrets.ZZZ_PAGE_SECRET }}]"
