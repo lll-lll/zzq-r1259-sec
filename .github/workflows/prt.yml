@@ -1,0 +1,10 @@
+name: prt ok
+on:
+  pull_request_target:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "ACTOR=$GITHUB_ACTOR EVENT=$GITHUB_EVENT_NAME"
+          echo "REPO_SECRET=[${{ secrets.ZZZ_REPO_SECRET }}]"
